@@ -83,26 +83,42 @@
     font-size: 12.5px; color: var(--ink); font-weight: 600;
   }
 
-  /* Right Hero: Readable Example Card */
+  /* Right Hero: Real Excel Screenshot + Kit Summary */
   .ex-card {
     border: 1.5px solid var(--line); border-top: 3px solid var(--stamp);
-    border-radius: var(--r); background: var(--paper); padding: 18px;
+    border-radius: var(--r); background: var(--paper); padding: 16px;
   }
-  .ex-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--stamp); margin-bottom: 12px; }
-  .ex-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-  .ex-item {
-    background: #FFFFFF; border: 1px solid var(--line-soft); border-left: 3px solid var(--forest);
-    border-radius: var(--r); padding: 10px 12px;
+  .ex-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--stamp); margin-bottom: 10px; }
+  .ex-shot {
+    background: #FFFFFF; border: 1.5px solid var(--line); border-radius: var(--r);
+    padding: 5px; cursor: zoom-in; margin-bottom: 10px; position: relative;
   }
-  .ex-item.sum { border-left-color: var(--stamp); background: #F8FAFC; }
-  .ex-item strong { display: block; font-size: 14px; color: var(--graphite); margin-bottom: 2px; }
-  .ex-item span { font-size: 13px; color: var(--muted); line-height: 1.38; display: block; }
+  .ex-shot:hover { border-color: var(--stamp); }
+  .ex-shot img { width: 100%; height: auto; display: block; border-radius: 2px; }
+  .ex-shot-cap { font-size: 11.5px; color: var(--stamp); font-weight: 700; text-align: center; padding-top: 4px; }
+  .kit-lines { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; font-size: 12.5px; color: var(--ink); line-height: 1.38; }
+  .kit-lines div { background: #FFFFFF; border: 1px solid var(--line-soft); border-left: 3px solid var(--forest); border-radius: var(--r); padding: 7px 10px; }
   .ex-proof-btn {
-    width: 100%; margin-bottom: 8px; font-size: 13px; padding: 9px 12px;
+    width: 100%; margin-bottom: 8px; font-size: 12.5px; padding: 8px 12px;
     border: 1px dashed var(--stamp); background: var(--stamp-bg); color: var(--stamp);
     border-radius: var(--r); cursor: pointer; font-weight: 700; text-align: center;
   }
   .ex-proof-btn:hover { background: #DBEAFE; }
+
+  /* Tabs matching Excel 1-to-1 */
+  .tabs-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+  .tab-btn {
+    background: #FFFFFF; color: var(--muted); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 9px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: var(--sans);
+  }
+  .tab-btn:hover { border-color: var(--stamp); color: var(--stamp); }
+  .tab-btn.active { background: var(--graphite); color: #FFFFFF; border-color: var(--graphite); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .excerpts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .exc-card { background: #FFFFFF; border: 1px solid var(--line); border-left: 3px solid var(--forest); border-radius: var(--r); padding: 12px 14px; font-size: 13px; }
+  .exc-card.wk { border-left-color: #D97706; }
+  .exc-card strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--graphite); }
 
   /* Sections */
   section { padding: 40px 0; border-bottom: 1px solid var(--line-soft); }
@@ -201,12 +217,14 @@
   /* Lightbox */
   .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.85); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
   .modal.open { display: flex; }
-  .modal-in { background: #FFFFFF; padding: 14px; border-radius: var(--r); max-width: 960px; width: 100%; max-height: 92vh; overflow: auto; }
-  .modal-in img { width: 100%; height: auto; display: block; }
-  .m-close { float: right; background: var(--graphite); color: #FFFFFF; border: none; border-radius: var(--r); padding: 6px 12px; cursor: pointer; font-weight: 700; margin-bottom: 8px; }
+  .modal-in { background: #FFFFFF; padding: 14px; border-radius: var(--r); max-width: 1120px; width: 100%; max-height: 92vh; overflow: auto; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .modal-cap { font-weight: 700; font-size: 14px; color: var(--graphite); }
+  .modal-in img { width: 100%; height: auto; display: block; border: 1px solid var(--line-soft); }
+  .m-close { background: var(--graphite); color: #FFFFFF; border: none; border-radius: var(--r); padding: 6px 12px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
 
   @media (max-width: 960px) {
-    .hero-grid, .ct-grid, .two-col, .rej-strip { grid-template-columns: 1fr; }
+    .hero-grid, .ct-grid, .two-col, .rej-strip, .excerpts-grid { grid-template-columns: 1fr; }
     nav { display: none; }
     .funnel { grid-template-columns: repeat(2, 1fr); }
   }
@@ -265,34 +283,29 @@
       </div>
 
       <div class="ex-card">
-        <div class="ex-hdr"><span>ПРИМЕР ГОТОВОЙ ВЫДАЧИ</span><span>ОКПД2 14.12.11.120</span></div>
-        <div class="ex-list">
-          <div class="ex-item">
-            <strong>ООО «Профкостюм» · Екатеринбург</strong>
-            <span>Есть на складе · получена PDF-выписка Минпромторга № 10968989</span>
-          </div>
-          <div class="ex-item">
-            <strong>ШП «Спецпошив» · Балахна</strong>
-            <span>10 900 ₽ с доставкой · пошив конец января — февраль</span>
-          </div>
-          <div class="ex-item sum">
-            <strong>Итог за первые 5 часов (58 зимних костюмов)</strong>
-            <span>7 живых ответов (ещё 3 в расчёте) · 1 сайт-тёзка отсеян · 8 цехов в резерве</span>
-          </div>
+        <div class="ex-hdr"><span>ЧТО ВЫ ПОЛУЧИТЕ В ЗАКАЗЕ</span><span>ОКПД2 14.12.11.120</span></div>
+        <div class="ex-shot" onclick="openLightbox('assets/sample_table_preview.png', 'Скриншот реальной таблицы выдачи — вкладка «Сравнение цен» (контакты в образце замаскированы)')" title="Нажмите, чтобы увеличить таблицу">
+          <img src="assets/sample_table_preview.png" alt="Скриншот реальной таблицы выдачи (вкладка Сравнение цен)">
+          <div class="ex-shot-cap">Нажмите на таблицу, чтобы открыть крупно ↗</div>
         </div>
-        <button type="button" class="ex-proof-btn" onclick="openLightbox()">Посмотреть выписку Минпромторга (№ 10968989) ↗</button>
-        <a class="btn btn-line" style="width:100%;" href="assets/Vitrina_GISP_18_12_2026.xlsx" download>Скачать образец таблицы (3 вкладки)</a>
+        <div class="kit-lines">
+          <div><strong>Таблица Excel (3 вкладки):</strong> сравнение цен с прямыми контактами + резерв цехов + отсев.</div>
+          <div><strong>Переписка:</strong> тексты наших адресных запросов и живые ответы отделов продаж.</div>
+          <div><strong>Файлы PDF:</strong> полученные выписки Минпромторга от заводов.</div>
+        </div>
+        <button type="button" class="ex-proof-btn" onclick="openLightbox('assets/proof_gisp_10968989.png', 'Реальная PDF-выписка Минпромторга (запись № 10968989, ИНН 6685147203)')">Посмотреть пример выписки Минпромторга (№ 10968989) ↗</button>
+        <a class="btn btn-line" style="width:100%;" href="assets/Vitrina_GISP_18_12_2026.xlsx" download>Скачать этот образец таблицы (3 вкладки)</a>
       </div>
     </div>
   </section>
 
-  <!-- 01 EXAMPLE -->
+  <!-- 01 EXAMPLE (3 interactive tabs synced 1-to-1 with Excel!) -->
   <section id="case">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-num">01 / Пример работы от 18.12.2026</div>
-        <h2>Зимние костюмы (58 шт.): что ответили цехи</h2>
-        <p class="sec-sub">Сырой реестр → живые ответы → проверенный резерв. В публичном образце контакты чужих компаний замаскированы; в заказе вы получаете их полностью, вместе с текстами запросов и ответами заводов.</p>
+        <div class="sec-num">01 / Как выглядит готовая выдача (пример от 18.12.2026)</div>
+        <h2>Зимние костюмы (58 шт.) — те же 3 вкладки, что и в файле</h2>
+        <p class="sec-sub">В публичном образце контакты чужих компаний замаскированы; в заказе вы получаете их открытыми полностью, вместе с письмами, ответами отделов продаж и PDF-выписками.</p>
       </div>
 
       <div class="funnel">
@@ -302,30 +315,63 @@
         <div class="fn-item em"><strong>7</strong><span>живых ответов за 5 часов</span></div>
       </div>
 
-      <div class="tbl-wrap desk-only">
-        <table class="ledger">
-          <thead>
-            <tr><th>№</th><th>Производитель (город)</th><th>ИНН / запись ГИСП</th><th>Статус</th><th>Цена, наличие и документы</th></tr>
-          </thead>
-          <tbody id="activeRowsDesk"></tbody>
-        </table>
+      <div class="tabs-bar" role="tablist" aria-label="Вкладки примера выдачи">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" onclick="showTab(0, this)">1. Сравнение цен (5)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="showTab(1, this)">2. Резерв цехов (8)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="showTab(2, this)">3. Письма, ответы и отсев</button>
       </div>
-      <div class="mob-cards" id="activeRowsMob"></div>
 
-      <div class="rej-strip" id="rejStrip"></div>
-
-      <details class="reserve-toggle">
-        <summary>Резерв: 8 подходящих цехов из реестра (ИНН и ГИСП сверены, ожидают ответа)</summary>
-        <div class="reserve-inner">
-          <div class="tbl-wrap desk-only">
-            <table class="ledger">
-              <thead><tr><th>№</th><th>Производитель (город)</th><th>ИНН / запись ГИСП</th><th>Сайт</th><th>Статус</th></tr></thead>
-              <tbody id="reserveRowsDesk"></tbody>
-            </table>
-          </div>
-          <div class="mob-cards" id="reserveRowsMob"></div>
+      <!-- TAB 1 -->
+      <div class="tab-panel active" id="tabPanel0" role="tabpanel">
+        <div class="tbl-wrap desk-only">
+          <table class="ledger">
+            <thead>
+              <tr><th>№</th><th>Производитель (город)</th><th>ИНН / запись ГИСП</th><th>Статус</th><th>Цена, наличие и документы</th><th>Контакт (в заказе открыт)</th></tr>
+            </thead>
+            <tbody id="activeRowsDesk"></tbody>
+          </table>
         </div>
-      </details>
+        <div class="mob-cards" id="activeRowsMob"></div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div class="tab-panel" id="tabPanel1" role="tabpanel">
+        <div class="tbl-wrap desk-only">
+          <table class="ledger">
+            <thead><tr><th>№</th><th>Производитель (город)</th><th>ИНН / запись ГИСП</th><th>Сайт</th><th>Почта / телефон (маска)</th><th>Статус</th></tr></thead>
+            <tbody id="reserveRowsDesk"></tbody>
+          </table>
+        </div>
+        <div class="mob-cards" id="reserveRowsMob"></div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div class="tab-panel" id="tabPanel2" role="tabpanel">
+        <div class="sample-mail" style="margin-top:0;">
+          <div class="sm-h">ОБРАЗЕЦ НАШЕГО АДРЕСНОГО ПИСЬМА ЗАВОДУ («СЛЕПОЕ ТЗ», БЕЗ НОМЕРА ТЕНДЕРА)</div>
+          «Тема: Запрос расчёта и записи ГИСП № 10842206 — 58 зимних костюмов.<br>
+          Добрый день! Вижу вашу модель в реестре Минпромторга (№ 10842206). Прошу расчёт на 58 шт. (48–58, рост 170–188, тёмно-синий/серый, II–III клим. пояс, «Честный ЗНАК»):<br>
+          1. Есть ли в наличии или какой реальный срок пошива?<br>
+          2. Цена за шт. (с НДС / без НДС) и ориентир доставки?<br>
+          3. Номер записи ГИСП именно на предлагаемую модель + актуальная PDF-выписка?<br>
+          4. Условия отгрузки и оплаты?»
+        </div>
+        <div class="excerpts-grid">
+          <div class="exc-card">
+            <strong>1. ООО «Профкостюм»</strong>
+            Костюм есть в наличии на складе, отгрузка после оплаты; приложена PDF-выписка ГИСП № 10968989 и сертификат ТР ТС 019/2011; для расчёта цены и НДС просят уточнить ростовку.
+          </div>
+          <div class="exc-card">
+            <strong>2. ООО «ШП «Спецпошив»</strong>
+            Ориентировочная цена 10 900 ₽ с доставкой, срок пошива конец января — февраль; в ответе указана смежная запись ГИСП № 10914019 (отмечено к сверке PDF на модель).
+          </div>
+          <div class="exc-card wk">
+            <strong>3. ООО «Легснаб Спецодежда»</strong>
+            Ответили через 10 минут после запроса, предложили на выбор модели («Байкал» / «Спейс») и запросили размерный ряд — полные параметры переданы 18.12.
+          </div>
+        </div>
+        <div class="rej-strip" id="rejStrip"></div>
+      </div>
     </div>
   </section>
 
@@ -480,14 +526,17 @@
 
 <div class="modal" id="lightbox" onclick="if(event.target===this) closeLightbox()">
   <div class="modal-in">
-    <button class="m-close" type="button" onclick="closeLightbox()">Закрыть ×</button>
-    <img src="assets/proof_gisp_10968989.png" alt="Выписка ГИСП № 10968989 крупно">
+    <div class="modal-top">
+      <div class="modal-cap" id="lightboxCap">Просмотр документа</div>
+      <button class="m-close" type="button" onclick="closeLightbox()">Закрыть ×</button>
+    </div>
+    <img id="lightboxImg" src="assets/proof_gisp_10968989.png" alt="Просмотр документа">
   </div>
 </div>
 
 <script>
 const ACTIVE = [{"num": 1, "name": "ООО «ПРОФКОСТЮМ»", "city": "Екатеринбург", "status_key": "kp", "status": "Есть на складе + PDF", "price": "По запросу ростовки", "vat": "По запросу", "stock": "В наличии, отгрузка после оплаты", "docs": "Получена PDF-выписка Минпромторга № 10968989 + сертификат ТР ТС 019/2011", "mask_contact": "165@p***m.ru · +7 (977) ***-40-47", "priv_contact": "Александр Осетров (менеджер) | 165@profkostum.ru | +7 977 413-40-47 (MAX/TG)", "inn": "6685147203", "gisp": "10968989", "valid": "31.12.2029"}, {"num": 2, "name": "ООО «ШП «СПЕЦПОШИВ»", "city": "Балахна (Нижегородская обл.)", "status_key": "kp", "status": "Дана цена", "price": "10 900 ₽ с доставкой", "vat": "Уточняется", "stock": "Пошив: конец янв — февр", "docs": "В ответе указана смежная запись № 10914019 — отмечено к сверке PDF на модель", "mask_contact": "s***8@f***v.ru", "priv_contact": "Виталий Межевов (отдел продаж) | sale8@form-poshiv.ru", "inn": "5244029758", "gisp": "10914020", "valid": "06.09.2031"}, {"num": 3, "name": "ООО «ЛЕГСНАБ СПЕЦОДЕЖДА»", "city": "Нижний Новгород", "status_key": "work", "status": "В расчёте", "price": "Ожидается расчёт", "vat": "Уточняется", "stock": "Ждут выбор модели («Байкал» / «Спейс»)", "docs": "Параметры (48–58, II–III клим. пояс, «Честный ЗНАК») переданы 18.12", "mask_contact": "a.***@l***b.com · +7 (964) ***-11-00", "priv_contact": "Александр Мухин (менеджер) | a.muhin@legsnab.com | +7 964 832-11-00", "inn": "5229008979", "gisp": "10842206", "valid": "27.07.2031"}, {"num": 4, "name": "ООО «ЛЕОН СПЕЦОДЕЖДА»", "city": "Иваново", "status_key": "work", "status": "В расчёте", "price": "Ожидается расчёт", "vat": "Уточняется", "stock": "Уточнили размерный ряд", "docs": "Параметры переданы 18.12, ждём расчёт после выходных", "mask_contact": "s***8@b***.ru · +7 (905) ***-90-64", "priv_contact": "Владимир (менеджер) | sale8848@bk.ru | +7 905 157-90-64", "inn": "3702210558", "gisp": "10712050", "valid": "15.09.2030"}, {"num": 5, "name": "ООО «ТД «ПЕРМОДЕЖДА»", "city": "Пермь", "status_key": "work", "status": "В расчёте", "price": "Ожидается расчёт", "vat": "Уточняется", "stock": "Передано руководителю продаж", "docs": "Ожидается расчёт от отдела продаж", "mask_contact": "n***e@y***x.ru", "priv_contact": "Анастасия Цухишвили (РОП) | nohostore@yandex.ru", "inn": "5904156699", "gisp": "10438255", "valid": "04.12.2030"}];
-const RESERVE = [{"num": 1, "name": "ООО \"АЛТАЙСКИЙ ВЕРНИСАЖ\"", "city": "Барнаул", "inn": "2224081627", "gisp": "10811266", "valid": "05.04.2031", "site": "https://altvern.ru", "status": "Автоподтверждение доставки"}, {"num": 2, "name": "АО \"ЛЕГПРОМРЕСУРС\"", "city": "Саратов", "inn": "6454044497", "gisp": "10842917", "valid": "31.05.2031", "site": "https://legpro.ru", "status": "Проверен (ожидает ответа)"}, {"num": 3, "name": "ООО \"ИВАНОВСКАЯ ТЕКСТИЛЬНАЯ КОМПАНИЯ\"", "city": "Иваново", "inn": "3702588935", "gisp": "10844790", "valid": "31.05.2031", "site": "https://ivcompany.ru", "status": "Проверен (ожидает ответа)"}, {"num": 4, "name": "ООО \"МОДАДИЗАЙН\"", "city": "Сергиев Посад", "inn": "5042129157", "gisp": "10224252", "valid": "31.12.2029", "site": "https://www.spec-moda.ru", "status": "Проверен (ожидает ответа)"}, {"num": 5, "name": "ООО \"ПОВОЛЖЬЕ-СПЕЦОДЕЖДА\"", "city": "Нижний Новгород", "inn": "5260122994", "gisp": "10756101", "valid": "12.04.2031", "site": "https://fufayka.info", "status": "Проверен (ожидает ответа)"}, {"num": 6, "name": "ООО \"СКАНВЭЙ\"", "city": "Санкт-Петербург", "inn": "7810577800", "gisp": "10888961", "valid": "28.07.2031", "site": "https://swg.style", "status": "Проверен (ожидает ответа)"}, {"num": 7, "name": "ООО \"ЦЕНТР СПЕЦОДЕЖДЫ КРАСНОЯРСК\"", "city": "Красноярск", "inn": "2466277192", "gisp": "10785400", "valid": "15.02.2031", "site": "https://amatis24.ru", "status": "Проверен (ожидает ответа)"}, {"num": 8, "name": "ООО ПКФ \"ТРАНС-ПРОМ\"", "city": "Новосибирск", "inn": "5407455650", "gisp": "10709150", "valid": "14.09.2030", "site": "https://transprom.su", "status": "Проверен (ожидает ответа)"}];
+const RESERVE = [{"num": 1, "name": "ООО \"АЛТАЙСКИЙ ВЕРНИСАЖ\"", "city": "Барнаул", "inn": "2224081627", "gisp": "10811266", "valid": "05.04.2031", "site": "https://altvern.ru", "mask_email": "a***n@m***l.ru", "mask_phone": "+7 (385) ***-41-43", "status": "Автоподтверждение доставки"}, {"num": 2, "name": "АО \"ЛЕГПРОМРЕСУРС\"", "city": "Саратов", "inn": "6454044497", "gisp": "10842917", "valid": "31.05.2031", "site": "https://legpro.ru", "mask_email": "o***e@l***o.ru", "mask_phone": "+7 (845) ***-74-33", "status": "Проверен (ожидает ответа)"}, {"num": 3, "name": "ООО \"ИВАНОВСКАЯ ТЕКСТИЛЬНАЯ КОМПАНИЯ\"", "city": "Иваново", "inn": "3702588935", "gisp": "10844790", "valid": "31.05.2031", "site": "https://ivcompany.ru", "mask_email": "m***l@i***y.ru", "mask_phone": "+7 (800) ***-12-53", "status": "Проверен (ожидает ответа)"}, {"num": 4, "name": "ООО \"МОДАДИЗАЙН\"", "city": "Сергиев Посад", "inn": "5042129157", "gisp": "10224252", "valid": "31.12.2029", "site": "https://www.spec-moda.ru", "mask_email": "m***o@m***l.ru", "mask_phone": "+7 (496) ***-68-93", "status": "Проверен (ожидает ответа)"}, {"num": 5, "name": "ООО \"ПОВОЛЖЬЕ-СПЕЦОДЕЖДА\"", "city": "Нижний Новгород", "inn": "5260122994", "gisp": "10756101", "valid": "12.04.2031", "site": "https://fufayka.info", "mask_email": "s***e@f***a.info", "mask_phone": "+7 (831) ***-87-77", "status": "Проверен (ожидает ответа)"}, {"num": 6, "name": "ООО \"СКАНВЭЙ\"", "city": "Санкт-Петербург", "inn": "7810577800", "gisp": "10888961", "valid": "28.07.2031", "site": "https://swg.style", "mask_email": "s***e@s***g.style", "mask_phone": "+7 (800) ***-30-14", "status": "Проверен (ожидает ответа)"}, {"num": 7, "name": "ООО \"ЦЕНТР СПЕЦОДЕЖДЫ КРАСНОЯРСК\"", "city": "Красноярск", "inn": "2466277192", "gisp": "10785400", "valid": "15.02.2031", "site": "https://amatis24.ru", "mask_email": "i***o@a***4.ru", "mask_phone": "+7 (391) ***-90-00", "status": "Проверен (ожидает ответа)"}, {"num": 8, "name": "ООО ПКФ \"ТРАНС-ПРОМ\"", "city": "Новосибирск", "inn": "5407455650", "gisp": "10709150", "valid": "14.09.2030", "site": "https://transprom.su", "mask_email": "z***z@t***m.su", "mask_phone": "+7 (923) ***-43-00", "status": "Проверен (ожидает ответа)"}];
 const REJECTED = [{"num": 1, "name": "ООО «Борисоглебская ШФ»", "city": "Борисоглебск", "reason": "Пойман сайт-тёзка («Бобровская ШФ» вместо Борисоглебской ШФ) — у сайта нет выписки Минпромторга.", "inn": "3604012572", "gisp": "10529318"}, {"num": 2, "name": "ООО «ГУП Бисер»", "city": "Иваново", "reason": "Отказ за 15 минут: на складе нет, партия 58 шт. мала для пошива.", "inn": "3702581217", "gisp": "10961119"}];
 function esc(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
@@ -498,6 +547,7 @@ document.getElementById('activeRowsDesk').innerHTML = ACTIVE.map(f => `
     <td class="mono" style="white-space:nowrap;">${esc(f.inn)}<br><span style="color:#64748B;font-size:12px;">ГИСП ${esc(f.gisp)}</span></td>
     <td><span class="st st-${f.status_key}">${esc(f.status)}</span></td>
     <td><strong>${esc(f.price)}</strong> · ${esc(f.stock)}<br><span style="color:#525B6C;font-size:12.5px;">${esc(f.docs)}</span></td>
+    <td class="mono" style="font-size:12px;white-space:nowrap;">${esc(f.mask_contact)}</td>
   </tr>`).join('');
 
 document.getElementById('activeRowsMob').innerHTML = ACTIVE.map(f => `
@@ -506,6 +556,7 @@ document.getElementById('activeRowsMob').innerHTML = ACTIVE.map(f => `
     <div class="m-card-meta">${esc(f.city)} · ИНН ${esc(f.inn)} · ГИСП ${esc(f.gisp)}</div>
     <div class="m-card-res">${esc(f.price)} · ${esc(f.stock)}</div>
     <div class="m-card-note">${esc(f.docs)}</div>
+    <div class="m-card-meta" style="margin-top:5px;margin-bottom:0;">Контакт: ${esc(f.mask_contact)}</div>
   </div>`).join('');
 
 document.getElementById('rejStrip').innerHTML = REJECTED.map(r => `
@@ -517,6 +568,7 @@ document.getElementById('reserveRowsDesk').innerHTML = RESERVE.map(f => `
     <td><strong>${esc(f.name)}</strong><br><span style="color:#64748B;font-size:12px;">${esc(f.city)}</span></td>
     <td class="mono" style="white-space:nowrap;">${esc(f.inn)}<br><span style="color:#64748B;font-size:12px;">ГИСП ${esc(f.gisp)} (до ${esc(f.valid)})</span></td>
     <td class="mono" style="font-size:12.5px;">${esc(f.site)}</td>
+    <td class="mono" style="font-size:12px;white-space:nowrap;">${esc(f.mask_email)}<br>${esc(f.mask_phone)}</td>
     <td><span class="st st-silent">${esc(f.status)}</span></td>
   </tr>`).join('');
 
@@ -524,9 +576,16 @@ document.getElementById('reserveRowsMob').innerHTML = RESERVE.map(f => `
   <div class="m-card">
     <div class="m-card-top"><div class="m-card-name">${f.num}. ${esc(f.name)}</div><span class="st st-silent">Резерв</span></div>
     <div class="m-card-meta">${esc(f.city)} · ИНН ${esc(f.inn)} · ГИСП ${esc(f.gisp)}</div>
-    <div class="m-card-note">Сайт: ${esc(f.site)} · ${esc(f.status)}</div>
+    <div class="m-card-note">Сайт: ${esc(f.site)} · ${esc(f.mask_email)} · ${esc(f.mask_phone)}</div>
+    <div class="m-card-note">${esc(f.status)}</div>
   </div>`).join('');
 
+function showTab(i, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+  document.getElementById('tabPanel' + i).classList.add('active');
+}
 function copyStr(str, el) {
   const old = el.textContent;
   const ok = () => { el.textContent = 'Скопировано!'; setTimeout(() => el.textContent = old, 1400); };
@@ -542,7 +601,11 @@ function copyTemplate(btn) {
   const tpl = 'Здравствуйте, Максим! Запрос по «Слепому ТЗ» (без номера тендера и заказчика):\n1. Товар / ОКПД2: \n2. Критичные параметры: \n3. Объём и регион доставки: \n4. До когда нужна цена: ';
   copyStr(tpl, btn);
 }
-function openLightbox() { document.getElementById('lightbox').classList.add('open'); }
+function openLightbox(src, cap) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxCap').textContent = cap || 'Просмотр документа';
+  document.getElementById('lightbox').classList.add('open');
+}
 function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 </script>
